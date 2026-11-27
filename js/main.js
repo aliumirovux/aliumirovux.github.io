@@ -56,10 +56,11 @@
      Switching Uz/Ru/En sends a colour wave from the pressed button across the
      hero and carries it into the new language. Library: distortion-waves
      (MIT, libraries.dev/waves), bundled in js/distortion-waves.js without React.
-     The real hero lives in the wave's second view. On a switch a copy of it in
-     the old language becomes the first view, the page switches at once (so
-     every other language listener sees the new language), and the wave runs
-     from the copy to the real hero. Plain switch when the hero is off-screen,
+     The real hero lives in the wave's second view; a hidden copy of it, made
+     once so its photo is already decoded, is the first view. On a switch the
+     copy is set to the old language, the page switches at once (so every
+     other language listener sees the new language), and the wave runs from
+     the copy to the real hero. Plain switch when the hero is off-screen,
      with reduced motion, or when the library is missing.
      To remove: delete this block, the distortion-waves <script> and the .hw CSS. */
   var heroWave = (function() {
@@ -75,6 +76,12 @@
     hero.insertBefore(from, wrap);
     hero.insertBefore(to, wrap);
     to.appendChild(wrap);
+    var copy = wrap.cloneNode(true),
+      copyNodes = copy.querySelectorAll("[data-en]"),
+      copyClock = copy.querySelector(".h2-clock"),
+      clock = wrap.querySelector(".h2-clock");
+    from.setAttribute("data-nosnippet", ""); /* keep the copy out of search snippets */
+    from.appendChild(copy);
     var wave;
     try {
       wave = new DW.WaveController(hero, from, to);
@@ -94,8 +101,7 @@
           particleCount: 60,
           particleLife: 1.8
         },
-        live: false, /* nothing in the hero changes mid-run: skip re-pictures */
-        onFinish: function() { from.textContent = ""; }
+        live: false /* nothing in the hero changes mid-run: skip re-pictures */
       });
     } catch (err) {
       hero.insertBefore(wrap, from);
@@ -108,8 +114,11 @@
     return function(btn) {
       var r = hero.getBoundingClientRect();
       if ((still && still.matches) || r.bottom < 160 || r.top > window.innerHeight * 0.5) return false;
-      from.textContent = "";
-      from.appendChild(wrap.cloneNode(true));
+      copyNodes.forEach(function(el) {
+        var t = el.getAttribute("data-" + lang); /* lang: still the old one here */
+        if (t !== null) el.textContent = t;
+      });
+      if (copyClock && clock) copyClock.textContent = clock.textContent;
       return function() { wave.play({ source: btn }); };
     };
   })();
