@@ -50,14 +50,80 @@
       b.classList.toggle("active", b.getAttribute("data-lang") === l);
     });
   }
+  setLang("en");
+
+  /* ---- hero language wave (experiment, Nov 2026) ----
+     Switching Uz/Ru/En sends a colour wave from the pressed button across the
+     hero and carries it into the new language. Library: distortion-waves
+     (MIT, libraries.dev/waves), bundled in js/distortion-waves.js without React.
+     The real hero lives in the wave's second view. On a switch a copy of it in
+     the old language becomes the first view, the page switches at once (so
+     every other language listener sees the new language), and the wave runs
+     from the copy to the real hero. Plain switch when the hero is off-screen,
+     with reduced motion, or when the library is missing.
+     To remove: delete this block, the distortion-waves <script> and the .hw CSS. */
+  var heroWave = (function() {
+    var DW = window.DistortionWaves,
+      hero = document.querySelector(".hero2"),
+      wrap = hero && hero.querySelector(".wrap");
+    if (!DW || !DW.WaveController || !wrap) return null;
+    var still = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var from = document.createElement("div"),
+      to = document.createElement("div");
+    from.className = to.className = "hw-layer";
+    hero.classList.add("hw");
+    hero.insertBefore(from, wrap);
+    hero.insertBefore(to, wrap);
+    to.appendChild(wrap);
+    var wave;
+    try {
+      wave = new DW.WaveController(hero, from, to);
+      wave.update({
+        revealed: true, /* at rest the real hero shows */
+        type: "center", /* a ring out from the pressed button */
+        palette: "ocean", /* blues, close to the site accent */
+        /* the hero is full-bleed, not a card: keep the edge colour and the
+           hairline round its box faint and short, and the whole run ~2 s */
+        waveStyle: {
+          travel: 2.6,
+          rimStrength: 0.4,
+          rimFade: 1.4,
+          hairlineOpacity: 0.3,
+          hairlineLinger: 0.4,
+          hairlineFade: 1.2,
+          particleCount: 60,
+          particleLife: 1.8
+        },
+        live: false, /* nothing in the hero changes mid-run: skip re-pictures */
+        onFinish: function() { from.textContent = ""; }
+      });
+    } catch (err) {
+      hero.insertBefore(wrap, from);
+      from.remove();
+      to.remove();
+      hero.classList.remove("hw");
+      return null;
+    }
+    /* call before setLang: returns the starter, or false for a plain switch */
+    return function(btn) {
+      var r = hero.getBoundingClientRect();
+      if ((still && still.matches) || r.bottom < 160 || r.top > window.innerHeight * 0.5) return false;
+      from.textContent = "";
+      from.appendChild(wrap.cloneNode(true));
+      return function() { wave.play({ source: btn }); };
+    };
+  })();
+
   langBtns.forEach(function(b) {
     b.addEventListener("click", function(e) {
-      setLang(b.getAttribute("data-lang"));
+      var l = b.getAttribute("data-lang");
+      var startWave = (heroWave && l !== lang) ? heroWave(b) : false;
+      setLang(l);
+      if (startWave) startWave();
       segSlide();
       if (e.detail) b.blur();
     });
   });
-  setLang("en");
 
   /* ---- lang switcher: sliding selection chip ---- */
   var seg = document.getElementById("lang"),
