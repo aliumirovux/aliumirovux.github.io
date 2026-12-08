@@ -5235,17 +5235,21 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 @media(min-width:901px){.pn-split:has(>div>:not(p):not(.pn-facts)){align-items:first baseline}}
 /* Decisions and rules: heading across the top, text below in two columns */
 @media(min-width:901px){
-.pn-split:has(>.pn-h){grid-template-columns:1fr;gap:clamp(22px,2.6vw,34px);align-items:start}
-.pn-split:has(>.pn-h)>.pn-h{max-width:24ch}
-.pn-split:has(>.pn-h)>p{max-width:62ch}
-.pn-split:has(>.pn-h)>div{columns:2;column-gap:clamp(32px,5vw,72px)}
-.pn-split:has(>.pn-h)>div>p{max-width:none;break-inside:avoid}
-.pn-split:has(>.pn-h)>div>:not(p){column-span:all;margin-top:24px}
-.pn-split:has(>.pn-h)>div:has(>p:only-child){columns:1}
-.pn-split:has(>.pn-h)>div:has(>p:only-child)>p{max-width:62ch}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state)){grid-template-columns:1fr;gap:clamp(22px,2.6vw,34px);align-items:start}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>.pn-h{max-width:24ch}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>p{max-width:62ch}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div{columns:2;column-gap:clamp(32px,5vw,72px)}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div>p{max-width:none;break-inside:avoid}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div>:not(p){column-span:all;margin-top:24px}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div:has(>p:only-child){columns:1}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div:has(>p:only-child)>p{max-width:62ch}
 }
 @media(min-width:901px){
-.pn-split:has(>.pn-h)>div:has(>:not(p)){columns:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);align-items:start}
-.pn-split:has(>.pn-h)>div:has(>:not(p))>p{margin:0}
-.pn-split:has(>.pn-h)>div:has(>:not(p))>:not(p){grid-column:1/-1}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div:has(>:not(p)){columns:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);align-items:start}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div:has(>:not(p))>p{margin:0}
+.pn-split:is(:has(>.pn-h),:has(>.pn-state))>div:has(>:not(p))>:not(p){grid-column:1/-1}
 }
+/* Section labels above headings removed everywhere; only the dated one stays, it qualifies the numbers below it */
+.pn-eye{display:none}
+.pn-eye[data-en*="as of"]{display:block}
+.pn-in:not(:has(h1,h2,h3,.pn-quote)) .pn-eye{display:block}
