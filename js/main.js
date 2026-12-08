@@ -5,11 +5,11 @@
 (function() {
   var docEl = document.documentElement;
 
-  /* ---- i18n (UZ default in DOM, swap to EN) ---- */
-  var lang = "uz";
+  /* ---- i18n (EN in the static DOM for crawlers / ATS; UZ kept in data-uz) ---- */
+  var lang = "en";
   var nodes = document.querySelectorAll("[data-en]");
   nodes.forEach(function(el) {
-    el.setAttribute("data-uz", el.textContent);
+    if (!el.hasAttribute("data-uz")) el.setAttribute("data-uz", el.textContent);
   });
   var langBtns = document.querySelectorAll(".langseg-btn");
   /* ---- total experience (auto): from earliest job start to now, one decimal ---- */
