@@ -5054,7 +5054,7 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn-quote>span{text-wrap:balance}
 .pn .pn-cover-img{margin-top:clamp(40px,6vw,64px)}
 .visual.img-cargo{background-image:url(../assets/img/work/cover-cargo.webp)}
-.visual.img-iwon{background-image:url(../assets/img/work/cover-iwon.webp)}
+.visual.img-iwon{background-image:url(../assets/img/work/cover-iwon-stone.webp)}
 .visual.img-bank{background-image:url(../assets/img/work/cover-bank.webp)}
 .proj .visual{margin:-22px -22px 22px;border:0;border-bottom:1px solid var(--line);border-radius:31px 31px 0 0}
 /* Panel cases for the other projects (Dec 2026): each case sets its own accent; phone rows by count */
