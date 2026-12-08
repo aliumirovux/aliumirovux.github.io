@@ -5130,3 +5130,10 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 @media print{
   .reveal,.reveal.vis{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 }
+
+/* ===== Tikoncha case (Dec 2026) ===== */
+.visual.img-tikoncha{background-image:url(../assets/img/work/cover-tikoncha.webp)}
+.more-img.img-bank-s{background-image:url(../assets/img/work/cover-bank.webp)}
+.pn-tik{--pn-dark:#0b1409;--pn-acc:#9be3a8;--pn-acc-ink:#0b2a12;--pn-acc-muted:rgba(11,42,18,.78)}
+.pn-tik .pn-dark{--surface-2:#132111;--bg:#0f1b0d;--line:#22351f;--line-2:#22351f}
+@media(min-width:1100px){.more-grid.n3{grid-template-columns:repeat(3,1fr)}.more-grid.n3 .more-card{grid-template-columns:112px 1fr auto}.more-grid.n3 .more-img{width:112px}}
