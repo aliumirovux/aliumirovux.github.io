@@ -5425,3 +5425,6 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn-dec.dec-w p{max-width:68ch}
 .pn-dec.dec-w figure{margin:0}
 .dec-crop .pn-shot img{aspect-ratio:16/9;object-fit:cover;object-position:50% 0}
+/* case header = site header: same side padding and the brand at the same height */
+.case-top{padding:15px max(28px, calc((100% - 1240px) / 2 + 28px)) 14px}
+@media(max-width:560px){.case-top{padding:13px 20px 12px}}
