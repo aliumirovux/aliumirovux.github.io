@@ -4653,7 +4653,7 @@ button{font:inherit}
 .case-video figcaption b{color:var(--ink);font-weight:600}
 
 /* ===== NDA case · corporate banking (Nov 2026) ===== */
-.visual.img-neobiz,.shot.img-neobiz{background-image:url(../assets/img/work/neobiz.webp)}
+.visual.img-bank,.shot.img-bank{background-image:url(../assets/img/work/bank.webp)}
 .nb-nda{display:flex;gap:14px;align-items:flex-start;margin:22px 0 26px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2)}
 .nb-nda svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nb-nda b{display:block;font-size:14px;font-weight:600}
@@ -5055,7 +5055,7 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn .pn-cover-img{margin-top:clamp(40px,6vw,64px)}
 .visual.img-cargo{background-image:url(../assets/img/work/cover-cargo.webp)}
 .visual.img-iwon{background-image:url(../assets/img/work/cover-iwon.webp)}
-.visual.img-neobiz{background-image:url(../assets/img/work/cover-neobiz.webp)}
+.visual.img-bank{background-image:url(../assets/img/work/cover-bank.webp)}
 .proj .visual{margin:-22px -22px 22px;border:0;border-bottom:1px solid var(--line);border-radius:31px 31px 0 0}
 /* Panel cases for the other projects (Dec 2026): each case sets its own accent; phone rows by count */
 .pn-yel{--muted:var(--pn-acc-muted,rgba(17,17,16,.72));--faint:var(--pn-acc-muted,rgba(17,17,16,.72))}
@@ -5083,7 +5083,7 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 }
 .pn-split .pn-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pn-split .pn-facts span{display:block;margin-top:8px;line-height:1.4}
-.pn-neobiz{--pn-dark:#0a1430;--pn-acc:#3ddc97;--pn-acc-ink:#052e1f;--pn-acc-muted:rgba(5,46,31,.78)}
+.pn-bank{--pn-dark:#0a1430;--pn-acc:#3ddc97;--pn-acc-ink:#052e1f;--pn-acc-muted:rgba(5,46,31,.78)}
 .pn .nb-flow{padding:clamp(20px,3vw,36px);border-radius:26px}
 .pn .nb-st{min-height:140px;padding:16px 16px 14px}
 .pn .nb-st b{font-size:clamp(14px,1.3vw,17px)}
@@ -5101,7 +5101,7 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn-decs .nb-trade{margin-top:14px;font-size:14px;color:var(--faint)}
 .pn-decs .nb-trade .k{color:var(--ink);font-weight:500}
 @media(max-width:900px){.pn-nums6{grid-template-columns:1fr 1fr}.pn-nums6 div{border-right:0!important;padding-left:0!important}.pn-steps4{grid-template-columns:1fr}.pn-steps4 li{padding-left:0!important;border-left:0!important}}
-.pn-neobiz .pn-dark{--surface-2:#111d42;--bg:#0d1839;--line:#22305c;--line-2:#22305c}
+.pn-bank .pn-dark{--surface-2:#111d42;--bg:#0d1839;--line:#22305c;--line-2:#22305c}
 .pn-iwon .pn-dark{--surface-2:#1f1a31;--bg:#1a162a;--line:#2e2844;--line-2:#2e2844}
 .pn-zon{--pn-dark:#0e1124;--pn-acc:#9db0ff;--pn-acc-ink:#0b1240;--pn-acc-muted:rgba(11,18,64,.78)}
 .pn-zon .pn-dark{--surface-2:#171b36;--bg:#13172f;--line:#262b4d;--line-2:#262b4d}
@@ -5122,3 +5122,11 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn .sf-map{margin:0}
 .pn-nums b{white-space:nowrap}
 @media(max-width:900px){.pn-steps3{grid-template-columns:1fr}}
+
+/* duration after a date in the CV / experience rail: keep a space before "·" (Dec 2026) */
+.xrl-d .rdur,.xer .rdur{margin-left:4px}
+
+/* print / save as PDF: show content hidden by the scroll reveal (Dec 2026) */
+@media print{
+  .reveal,.reveal.vis{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
