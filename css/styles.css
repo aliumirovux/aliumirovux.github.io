@@ -5254,3 +5254,8 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn-eye[data-en*="as of"]{display:block}
 .pn-in:not(:has(h1,h2,h3,.pn-quote)) .pn-eye{display:block}
 .xcs.q-all{display:flex;width:max-content;margin:18px auto 0}
+/* Hero identity: bigger photo and name */
+.h2-who{gap:18px}
+.h2-who img{width:76px;height:76px}
+.h2-who b{font-size:22px;letter-spacing:-.01em;line-height:1.2}
+.h2-who span{display:block;font-size:15px;margin-top:4px}
