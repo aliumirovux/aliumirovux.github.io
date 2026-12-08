@@ -252,6 +252,18 @@
       span.className = "rdur";
       span.textContent = "· " + fmtDur(months, U);
       el.appendChild(span);
+      /* a project inside a longer job: also show the whole time at that company */
+      var old2 = el.querySelector(".rdur-co");
+      if (old2) old2.remove();
+      if (el.hasAttribute("data-cs")) {
+        var cm = monthIdx(el.getAttribute("data-ce")) - monthIdx(el.getAttribute("data-cs")) + 1,
+          co = el.getAttribute("data-co"), d = fmtDur(cm, U),
+          T = { uz: co + "’dagi " + d + " ichida", ru: "из " + d + " в " + co, en: "within " + d + " at " + co } [l] || ("within " + d + " at " + co);
+        var s2 = document.createElement("span");
+        s2.className = "rdur rdur-co";
+        s2.textContent = T;
+        el.appendChild(s2);
+      }
     });
     document.querySelectorAll(".co .rtotal").forEach(function(t) {
       var seen = {}, n = 0;
@@ -266,6 +278,68 @@
   renderDur();
   langBtns.forEach(function(b) {
     b.addEventListener("click", renderDur);
+  });
+
+  /* ---- case meta: time on the project, drawn inside the time at the company ---- */
+  function renderCaseTime() {
+    var l = docEl.lang || "en";
+    var MN = {
+      en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+      uz: ["Yan","Fev","Mar","Apr","May","Iyun","Iyul","Avg","Sen","Okt","Noy","Dek"],
+      ru: ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"]
+    } [l] || [];
+    var U = { uz: ["yil","oy"], ru: ["г","мес"], en: ["yr","mo"] } [l] || ["yr","mo"];
+    function ru(n, one, few, many) { var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? one : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? few : many; }
+    function long(n) {
+      var y = Math.floor(n / 12), m = n % 12, o = [];
+      if (l === "ru") { if (y) o.push(y + " " + ru(y, "год", "года", "лет")); if (m) o.push(m + " " + ru(m, "месяц", "месяца", "месяцев")); }
+      else if (l === "uz") { if (y) o.push(y + " yil"); if (m) o.push(m + " oy"); }
+      else { if (y) o.push(y + (y > 1 ? " years" : " year")); if (m) o.push(m + (m > 1 ? " months" : " month")); }
+      return o.join(" ");
+    }
+    function lab(v) {
+      if (v === "present") return { en: "today", uz: "bugun", ru: "сегодня" } [l] || "today";
+      var p = v.split("-"), t = MN[+p[1] - 1] + " " + p[0];
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    document.querySelectorAll(".cm-time").forEach(function(el) {
+      var ps = el.dataset.ps, pe = el.dataset.pe, cs = el.dataset.cs, ce = el.dataset.ce, co = el.dataset.co;
+      var n = monthIdx(pe) - monthIdx(ps) + 1, span = monthIdx(ce) - monthIdx(cs) + 1;
+      var inside = ps !== cs || pe !== ce, open = pe === "present";
+      var dates = el.getAttribute("data-d" + l) || el.dataset.den;
+      var whole = fmtDur(span, U);
+      var of = inside ? ({ en: " · of " + whole + " at " + co, uz: " · " + co + "’dagi " + whole + " ichida", ru: " · из " + whole + " в " + co } [l]) : "";
+      var left = (monthIdx(ps) - monthIdx(cs)) / span * 100, w = n / span * 100;
+      var ticks;
+      if (inside) {
+        ticks = '<span class="l" style="left:0">' + lab(cs) + "</span>";
+        for (var y = Math.floor(monthIdx(cs) / 12) + 1; y <= Math.floor(monthIdx(ce) / 12); y++) {
+          var x = (y * 12 - monthIdx(cs)) / span * 100;
+          if (x > 12 && x < 88) ticks += '<span class="y" style="left:' + x + '%">' + y + "</span>";
+        }
+        ticks += '<span class="r" style="left:100%">' + lab(ce) + "</span>";
+      } else {
+        ticks = '<span class="l" style="left:0">' + lab(ps) + '</span><span class="r" style="left:100%">' + lab("present") + "</span>";
+      }
+      var cap = inside
+        ? ({ en: "The bar is my whole time at <b>" + co + "</b>: " + lab(cs) + " — " + lab(ce) + ", " + whole + ". Blue is this project.",
+             uz: "Chiziq — <b>" + co + "</b>’dagi butun vaqtim: " + lab(cs) + " — " + lab(ce) + ", " + whole + ". Ko‘k qism — shu loyiha.",
+             ru: "Полоса — всё моё время в <b>" + co + "</b>: " + lab(cs) + " — " + lab(ce) + ", " + whole + ". Синим — этот проект." } [l])
+        : ({ en: "Ongoing — this project is my whole time there so far.",
+             uz: "Davom etmoqda — u yerdagi butun vaqtim shu loyihada.",
+             ru: "Продолжается — всё моё время там пока на этом проекте." } [l]);
+      var aria = inside
+        ? ({ en: "This project, " + dates + ", inside " + whole + " at " + co, uz: "Shu loyiha, " + dates + ", " + co + "’dagi " + whole + " ichida", ru: "Этот проект, " + dates + ", из " + whole + " в " + co } [l])
+        : ({ en: "Ongoing since " + lab(ps), uz: lab(ps) + " dan davom etmoqda", ru: "Продолжается с " + lab(ps) } [l]);
+      el.innerHTML = '<div class="cm-dur"><b>' + long(n) + "</b><span>" + dates + of + "</span></div>" +
+        '<div class="cm-track" role="img" aria-label="' + aria.replace(/"/g, "&quot;") + '"><span class="cm-seg' + (open && !inside ? " open" : "") + '" style="left:' + left + "%;width:" + w + '%"></span></div>' +
+        '<div class="cm-ticks" aria-hidden="true">' + ticks + "</div>" +
+        '<p class="cm-cap">' + cap + "</p>";
+    });
+  }
+  renderCaseTime();
+  langBtns.forEach(function(b) {
+    b.addEventListener("click", renderCaseTime);
   });
 
   /* ---- theme follows the system preference; handled by js/theme.js in <head> ---- */
