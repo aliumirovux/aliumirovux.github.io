@@ -81,6 +81,9 @@
       copyClock = copy.querySelector(".h2-clock"),
       clock = wrap.querySelector(".h2-clock");
     from.setAttribute("data-nosnippet", ""); /* keep the copy out of search snippets */
+    from.setAttribute("aria-hidden", "true"); /* the copy is only a picture for the wave: hide it from screen readers and keyboard */
+    from.inert = true;
+    copy.querySelectorAll("[id]").forEach(function(n) { n.removeAttribute("id"); });
     from.appendChild(copy);
     var wave;
     try {
@@ -477,7 +480,6 @@
         rootMargin: "-50% 0px -45% 0px",
         threshold: 0
       });
-      if (map["work"] && !map["side-projects"]) map["side-projects"] = map["work"];
       var spied = {};
       Object.keys(map).forEach(function(id) {
         var s = document.getElementById(id);
@@ -501,6 +503,14 @@
         setActive(items[0]);
       } else if (y + window.innerHeight >= sh - 8) {
         setActive(items[items.length - 1]);
+      } else {
+        /* the section under the middle of the screen decides; IntersectionObserver alone misses
+           a section that is already in the band when the page loads (Work right under the hero) */
+        var mid = y + window.innerHeight * 0.5, cur = null;
+        document.querySelectorAll("main > section[id], main > header[id]").forEach(function(sec) {
+          if (sec.getBoundingClientRect().top + y <= mid) cur = sec;
+        });
+        if (cur) { if (map[cur.id]) setActive(map[cur.id]); else clearActive(); }
       }
     }, {
       passive: true
@@ -2022,4 +2032,55 @@
     });
   });
   pick(tabs.length - 1);
+})();
+
+/* ---- case images: click or Enter to see them full size ---- */
+(function() {
+  var box = null, img = null, back = null;
+  var L = { en: "Enlarge image", ru: "Увеличить изображение", uz: "Rasmni kattalashtirish" };
+  var C = { en: "Close", ru: "Закрыть", uz: "Yopish" };
+  function lang() { return document.documentElement.lang || "en"; }
+  function build() {
+    box = document.createElement("div");
+    box.className = "lbx";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML = '<button class="lbx-x" type="button"></button><img alt="">';
+    img = box.querySelector("img");
+    box.addEventListener("click", close);
+    document.body.appendChild(box);
+  }
+  function open(src) {
+    if (!box) build();
+    back = document.activeElement;
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt || "";
+    box.setAttribute("aria-label", src.alt || L[lang()] || L.en);
+    box.querySelector(".lbx-x").setAttribute("aria-label", C[lang()] || C.en);
+    box.classList.add("on");
+    box.querySelector(".lbx-x").focus();
+  }
+  function close() {
+    if (!box || !box.classList.contains("on")) return;
+    box.classList.remove("on");
+    if (back && back.focus) back.focus();
+  }
+  document.addEventListener("keydown", function(e) {
+    if (box && box.classList.contains("on") && (e.key === "Escape" || e.key === "Tab")) {
+      if (e.key === "Escape") { e.stopImmediatePropagation(); close(); }
+      else e.preventDefault();
+    }
+  }, true);
+  function arm(el) {
+    if (el.dataset.lbx) return;
+    el.dataset.lbx = "1";
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", (L[lang()] || L.en) + (el.alt ? ": " + el.alt : ""));
+    el.addEventListener("click", function() { open(el); });
+    el.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(el); }
+    });
+  }
+  document.querySelectorAll(".case-modal .pn-shot img, .case-modal .pn-phones img").forEach(arm);
 })();

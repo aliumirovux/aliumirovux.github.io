@@ -5457,3 +5457,14 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn-cover .pn-meta .rdur{display:block;margin:2px 0 0}
 .pn-cover .pn-meta .rdur::before{content:none}
 }
+/* case image lightbox */
+.case-modal .pn-shot img[data-lbx],.case-modal .pn-phones img[data-lbx]{cursor:zoom-in}
+.case-modal img[data-lbx]:focus-visible{outline:2px solid var(--accent,#5b4ff5);outline-offset:3px}
+.lbx{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(10,10,14,.92);cursor:zoom-out}
+.lbx.on{display:flex}
+.lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lbx-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);cursor:pointer}
+.lbx-x::before,.lbx-x::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+.lbx-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.lbx-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:640px){.lbx{padding:8px}.lbx img{border-radius:8px}}
