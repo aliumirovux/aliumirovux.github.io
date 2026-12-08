@@ -5439,3 +5439,12 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .cg-map2 .cm-row2.iw-map-core{grid-template-columns:1fr;max-width:440px}
 .pn-dark .rc-i{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
 .pn-dark .rc-i p{color:inherit;opacity:.78}
+/* iWon: measurement map */
+.iw-ms-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.iw-ms-row{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;max-width:880px;margin:0 auto}
+.iw-ms .cm-feed{justify-content:center}
+@media(max-width:820px){.iw-ms-tools,.iw-ms-row{grid-template-columns:1fr}.iw-ms-row .cm-a{flex-direction:row}.iw-ms-row .cm-a i{width:1.5px;height:26px}}
+.iw-ms .cm-feed i::after{top:auto;bottom:0;transform:translateX(-50%) rotate(225deg)}
+.cg-map2 p,.cg-map2 .cm-a span,.cg-map2 .cm-feed span{color:inherit}
+.cg-map2.iw-ms .cm-role{background:#9b87ff;color:#fff}
+.cg-map2.iw-ms .cm-s .cm-role{background:rgba(255,255,255,.14);color:inherit}
