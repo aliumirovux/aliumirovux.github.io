@@ -5052,3 +5052,7 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 }
 @media(max-width:640px){.pn-in{padding:0 20px}.pn-phones img{border-radius:18px}}
 .pn-quote>span{text-wrap:balance}
+.pn .pn-cover-img{margin-top:clamp(40px,6vw,64px)}
+.visual.img-cargo{background-image:url(../assets/img/work/cover-cargo.webp)}
+.visual.img-iwon{background-image:url(../assets/img/work/cover-iwon.webp)}
+.visual.img-neobiz{background-image:url(../assets/img/work/cover-neobiz.webp)}
