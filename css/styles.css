@@ -3086,7 +3086,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 14px max(28px, calc((100% - 880px) / 2 + 28px));
+  padding: 14px max(28px, calc((100% - 1240px) / 2 + 28px));
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -3131,7 +3131,7 @@ footer {
 }
 
 .case-body {
-  max-width: 880px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 46px 28px 90px
 }
@@ -4946,3 +4946,9 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .cg-feed span{position:relative;background:var(--surface-2);padding:2px 8px;font-size:12px;color:var(--muted)}
 .cg-libs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:68%;margin:0 auto}
 @media(max-width:700px){.cg-map{padding:16px}.cg-flow{grid-template-columns:1fr}.cg-arr{height:24px}.cg-arr::before{left:50%;right:auto;top:4px;bottom:5px;width:1px;height:auto}.cg-arr::after{left:50%;right:auto;top:auto;bottom:5px;transform:translateX(-50%) rotate(135deg)}.cg-libs{max-width:none;grid-template-columns:1fr}}
+
+/* Case pages use the main container width (1240px, Dec 2026): text keeps its reading width,
+   narrow images stay at their own size instead of stretching */
+.case-h1{text-wrap:balance}
+.case-outcome .v{max-width:80ch}
+.case-fig img{width:auto;max-width:100%}
