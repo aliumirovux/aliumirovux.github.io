@@ -4869,3 +4869,30 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 
 /* case meta: duration after the dates */
 .case-metabar .rdur{margin-left:6px;color:var(--muted);font-weight:500}
+.case-metabar .rdur-co{display:block;margin-left:0;margin-top:2px;font-weight:400}
+
+/* Case meta (variant B, Dec 2026): time on the project as a bar inside the time at the company,
+   then one row of four facts. Labels are sentence case, not small caps. */
+.case-meta2{border-top:1px solid var(--line);padding-top:24px;margin-bottom:8px}
+.cm-dur{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.cm-dur b{font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.cm-dur span{color:var(--muted);font-size:15.5px}
+.cm-track{position:relative;margin-top:20px;height:10px;border-radius:5px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.cm-seg{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--accent)}
+.cm-seg.open{border-radius:5px 0 0 5px;background:linear-gradient(90deg,var(--accent) 85%,transparent)}
+.cm-ticks{position:relative;height:20px;margin-top:8px;font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.cm-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.cm-ticks .l{transform:none}
+.cm-ticks .r{transform:translateX(-100%)}
+.cm-cap{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.cm-cap b{color:var(--ink);font-weight:500}
+.cm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;margin:24px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cm-grid dt{font-size:13px;color:var(--faint)}
+.cm-grid dd{margin:4px 0 0;font-size:15px;font-weight:500;line-height:1.4}
+@media(max-width:640px){
+  .cm-grid{grid-template-columns:1fr 1fr}
+  .cm-dur b{font-size:28px}
+  .cm-ticks .y{display:none}
+}
+/* same label style for the other cases' meta and every Outcome */
+.case-metabar .mi .k,.case-outcome .k{text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--faint)}
