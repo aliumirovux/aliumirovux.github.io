@@ -5056,3 +5056,4 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .visual.img-cargo{background-image:url(../assets/img/work/cover-cargo.webp)}
 .visual.img-iwon{background-image:url(../assets/img/work/cover-iwon.webp)}
 .visual.img-neobiz{background-image:url(../assets/img/work/cover-neobiz.webp)}
+.proj .visual{margin:-22px -22px 22px;border:0;border-bottom:1px solid var(--line);border-radius:31px 31px 0 0}
