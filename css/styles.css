@@ -323,11 +323,11 @@ section {
   transform: translate(-50%, -50%);
   padding: 6px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+  background: color-mix(in srgb, var(--surface-2) 94%, transparent);
   border: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px)
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2)
 }
 
 .pill-ind {
@@ -1725,6 +1725,55 @@ quiet */
   font-size: 13px;
   color: var(--muted);
   margin-top: 2px
+}
+
+/* visible "read case" action — the cover stays clickable too */
+.proj .res .proj-cta {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .28s var(--ease), border-color .28s var(--ease)
+}
+
+.proj .res .proj-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .28s var(--ease)
+}
+
+.proj .res .proj-cta:hover {
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent)
+}
+
+.proj .res .proj-cta:hover svg {
+  transform: translateX(3px)
+}
+
+.proj .res .proj-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px
+}
+
+@media(max-width:560px) {
+  .proj .res .proj-cta {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center
+  }
 }
 
 /* IMPACT — plain numbers */
