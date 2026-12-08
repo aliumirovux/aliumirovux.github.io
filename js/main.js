@@ -367,9 +367,16 @@
       indH.classList.remove("on");
     });
 
+    function clearActive() {
+      if (!activeItem) return;
+      activeItem.classList.remove("active");
+      activeItem = null;
+      indA.classList.remove("on");
+    }
+
     function setActive(item) {
       if (!item || item === activeItem) return;
-      activeItem.classList.remove("active");
+      if (activeItem) activeItem.classList.remove("active");
       activeItem = item;
       item.classList.add("active");
       place(indA, item, indA.classList.contains("on"));
@@ -387,15 +394,23 @@
       var io = new IntersectionObserver(function(entries) {
         if (spyLocked) return;
         entries.forEach(function(e) {
-          if (e.isIntersecting && map[e.target.id]) setActive(map[e.target.id]);
+          if (!e.isIntersecting) return;
+          if (map[e.target.id]) setActive(map[e.target.id]);
+          else clearActive();
         });
       }, {
         rootMargin: "-50% 0px -45% 0px",
         threshold: 0
       });
+      if (map["work"] && !map["side-projects"]) map["side-projects"] = map["work"];
+      var spied = {};
       Object.keys(map).forEach(function(id) {
         var s = document.getElementById(id);
-        if (s) io.observe(s);
+        if (s) { io.observe(s); spied[id] = 1; }
+      });
+      /* page sections with no nav item of their own (e.g. process) */
+      document.querySelectorAll("main > section[id]").forEach(function(s) {
+        if (!spied[s.id]) io.observe(s);
       });
     }
 
@@ -704,24 +719,59 @@
       }
     });
     btn.addEventListener("click", function() {
-      var m = document.getElementById(btn.getAttribute("data-case"));
-      if (m) {
-        if (!m.classList.contains("open")) caseTrigger = btn;
-        document.querySelectorAll(".case-modal.open").forEach(function(o) { if (o !== m) { o.classList.remove("open"); o.setAttribute("aria-hidden", "true"); } });
-        m.classList.add("open");
-        m.setAttribute("aria-hidden", "false");
-        m.scrollTop = 0;
-        lockScroll();
-        var cb = m.querySelector(".case-close");
-        if (cb) setTimeout(function() { try { cb.focus({ preventScroll: true }); } catch (e) { cb.focus(); } }, 60);
-      }
+      openCase(btn.getAttribute("data-case"), btn, true);
     });
   });
+
+  /* each case has its own address (#case-iwon): shareable, and Back closes it */
+  function caseFromHash() {
+    var id = (location.hash || "").replace("#", "");
+    if (!id) return null;
+    var m = document.getElementById(id);
+    return m && m.classList.contains("case-modal") ? m : null;
+  }
+  function openCase(id, trigger, push) {
+    var m = document.getElementById(id);
+    if (!m || !m.classList.contains("case-modal")) return;
+    var wasOpen = m.classList.contains("open");
+    if (!wasOpen && trigger) caseTrigger = trigger;
+    document.querySelectorAll(".case-modal.open").forEach(function(o) { if (o !== m) { o.classList.remove("open"); o.setAttribute("aria-hidden", "true"); } });
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+    if (!wasOpen) m.scrollTop = 0;
+    lockScroll();
+    if (push && window.history && history.pushState && location.hash !== "#" + id) {
+      try {
+        if (caseFromHash()) history.replaceState({ caseOpen: true }, "", "#" + id);
+        else history.pushState({ caseOpen: true }, "", "#" + id);
+      } catch (e) {}
+    }
+    var cb = m.querySelector(".case-close");
+    if (cb && !wasOpen) setTimeout(function() { try { cb.focus({ preventScroll: true }); } catch (e) { cb.focus(); } }, 60);
+  }
+  function dismissCase() {
+    if (caseFromHash() && window.history && history.pushState) {
+      /* opened by a click here -> Back returns to the same spot;
+         opened from a shared link -> just clear the hash */
+      if (history.state && history.state.caseOpen) { history.back(); return; }
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+    closeCases();
+  }
+  function syncCaseToHash() {
+    var m = caseFromHash();
+    if (m) openCase(m.id, null, false);
+    else closeCases();
+  }
+  window.addEventListener("popstate", syncCaseToHash);
+  window.addEventListener("hashchange", syncCaseToHash);
+  if (caseFromHash()) syncCaseToHash();
+
   document.querySelectorAll(".case-close,.js-close").forEach(function(b) {
-    b.addEventListener("click", closeCases);
+    b.addEventListener("click", dismissCase);
   });
   document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeCases();
+    if (e.key === "Escape" && document.querySelector(".case-modal.open")) dismissCase();
   });
 
   /* ---- coverflow modal (skills + tools) ---- */
@@ -1627,9 +1677,27 @@
     en: 'This person wrote the recommendation in this language. Switch it to one you’re comfortable with if you like.'
   };
   var INFO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>';
-  var tips = [];
 
-  function tipText() { return TIP[document.documentElement.lang] || TIP.en; }
+  /* shown while a card displays a translation instead of the original */
+  var TIP_TR = {
+    uz: 'Bu tarjima. Tavsiya asli {L} tilida yozilgan — aslini o‘qish uchun o‘sha tilni tanlang.',
+    ru: 'Это перевод. Рекомендация написана на {L} — выберите этот язык, чтобы прочитать оригинал.',
+    en: 'This is a translation. The recommendation was written in {L} — pick that language to read the original.'
+  };
+  var LNAME = {
+    uz: { uz: 'o‘zbek', ru: 'rus', en: 'ingliz' },
+    ru: { uz: 'узбекском', ru: 'русском', en: 'английском' },
+    en: { uz: 'Uzbek', ru: 'Russian', en: 'English' }
+  };
+  var cardsApi = [];
+
+  function siteLang() { return document.documentElement.lang || 'en'; }
+  function tipText() { return TIP[siteLang()] || TIP.en; }
+  function tipFor(shown, origLang) {
+    var sl = siteLang();
+    if (shown === origLang) return tipText();
+    return (TIP_TR[sl] || TIP_TR.en).replace('{L}', (LNAME[sl] || LNAME.en)[origLang] || origLang);
+  }
 
   function toParas(text) {
     return text.split(/\n\n+/).map(function(s) {
@@ -1680,16 +1748,31 @@
     tip.textContent = tipText();
     info.innerHTML = INFO_SVG;
     info.appendChild(tip);
-    tips.push({ info: info, tip: tip });
     group.appendChild(info);
     foot.appendChild(group);
+
+    var shown = origLang;
+    function show(l) {
+      if (l !== origLang && !trans[l]) l = origLang;
+      shown = l;
+      langs.querySelectorAll('.rl-btn').forEach(function(x) { x.classList.toggle('on', x.getAttribute('data-l') === l); });
+      body.innerHTML = (l === origLang) ? orig : toParas(trans[l]);
+      if (q.classList.contains('expanded')) { body.style.height = 'auto'; body.style.height = body.scrollHeight + 'px'; }
+      refreshTip();
+    }
+    function refreshTip() {
+      var t = tipFor(shown, origLang);
+      tip.textContent = t;
+      info.setAttribute('aria-label', t);
+    }
+    cardsApi.push({ show: show });
+    show(siteLang()); /* open in the page language; the original is one tap away */
 
     langs.addEventListener('click', function(e) {
       var b = e.target.closest ? e.target.closest('.rl-btn') : null;
       if (!b) return;
       var l = b.getAttribute('data-l');
-      langs.querySelectorAll('.rl-btn').forEach(function(x) { x.classList.toggle('on', x === b); });
-      body.innerHTML = (l === origLang) ? orig : toParas(trans[l]);
+      show(l);
       var M = window.METRICA_ID;
       if (M && typeof window.ym === 'function') {
         try { window.ym(M, 'reachGoal', 'rec-translate', { lang: l }); } catch (er) {}
@@ -1697,11 +1780,11 @@
     });
   });
 
-  /* keep the info tooltip in the current site language */
+  /* cards follow the site language (and the tooltip with them) */
   document.querySelectorAll('.langseg-btn').forEach(function(b) {
     b.addEventListener('click', function() {
-      var t = tipText();
-      tips.forEach(function(o) { o.tip.textContent = t; o.info.setAttribute('aria-label', t); });
+      var l = siteLang();
+      cardsApi.forEach(function(c) { c.show(l); });
     });
   });
 })();
