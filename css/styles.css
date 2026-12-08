@@ -4866,3 +4866,6 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 
 /* a card whose result row holds only the case button: no divider line above it */
 .proj .res:not(:has(.n)){border-top:0;padding-top:0}
+
+/* case meta: duration after the dates */
+.case-metabar .rdur{margin-left:6px;color:var(--muted);font-weight:500}
