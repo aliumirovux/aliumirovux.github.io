@@ -5141,12 +5141,12 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .ds-sw.sw-tn2{background:#e4e4e7}
 
 /* Tikoncha v3 — screens on a soft gray stage + floating cascade */
-.pn-tik .pn-stage{background:radial-gradient(130% 90% at 50% 0%,#f5f5f6 0%,#e7e7e9 55%,#dedee1 100%);border-radius:clamp(24px,3vw,44px);padding:clamp(40px,6vw,88px) clamp(16px,4vw,64px) clamp(28px,4vw,56px);--faint:#7c7c82;--muted:#3f3f44}
-.pn-tik .pn-stage .pn-phones{margin-bottom:0}
-.pn-tik .pn-stage .pn-phones img{border-radius:13%/6%;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 50px 60px -36px rgba(20,20,30,.38),0 18px 24px -18px rgba(20,20,30,.22)}
-.pn-tik .pn-stage .pn-phones figcaption{margin-top:18px}
-.pn-tik .pn-stage .pn-phones figure:nth-child(2){transform:translateY(-24px)}
-.pn-tik .pn-stage .pn-phones.n2 figure:nth-child(2){transform:none}
+:is(.pn-tik,.pn-iwon) .pn-stage{background:radial-gradient(130% 90% at 50% 0%,#f5f5f6 0%,#e7e7e9 55%,#dedee1 100%);border-radius:clamp(24px,3vw,44px);padding:clamp(40px,6vw,88px) clamp(16px,4vw,64px) clamp(28px,4vw,56px);--faint:#7c7c82;--muted:#3f3f44}
+:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones{margin-bottom:0}
+:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones img{border-radius:13%/6%;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 50px 60px -36px rgba(20,20,30,.38),0 18px 24px -18px rgba(20,20,30,.22)}
+:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones figcaption{margin-top:18px}
+:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones figure:nth-child(2){transform:translateY(-24px)}
+:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones.n2 figure:nth-child(2){transform:none}
 .tik-fan{position:relative;height:clamp(300px,36vw,520px);margin:clamp(48px,6vw,80px) auto 0;max-width:1240px;perspective:2200px;perspective-origin:70% 40%}
 .tik-fan-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(24deg) rotateX(6deg)}
 .tik-fan img{position:absolute;width:15%;height:auto;border-radius:13%/6%;box-shadow:0 50px 60px -36px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);transform:translate3d(0,0,var(--z,0));filter:blur(var(--b,0));opacity:var(--o,1);animation:tikFloat 8s ease-in-out infinite;animation-delay:var(--d,0s)}
@@ -5161,9 +5161,9 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .tik-fan img:nth-child(9){left:88%;top:8%;--z:40px;--b:2.4px;--o:.65;--d:-4.5s}
 @keyframes tikFloat{0%,100%{transform:translate3d(0,0,var(--z,0))}50%{transform:translate3d(0,-14px,var(--z,0))}}
 @media (prefers-reduced-motion:reduce){.tik-fan img{animation:none}}
-@media(max-width:900px){.pn-tik .pn-stage .pn-phones figure:nth-child(2){transform:none}}
+@media(max-width:900px){:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones figure:nth-child(2){transform:none}}
 @media(max-width:640px){.tik-fan{height:300px;margin-left:-10%;margin-right:-30%}.tik-fan img{width:24%}.tik-fan img:nth-child(n+7){display:none}.tik-fan img:nth-child(2){left:16%}.tik-fan img:nth-child(3){left:32%}.tik-fan img:nth-child(4){left:48%}.tik-fan img:nth-child(5){left:64%}.tik-fan img:nth-child(6){left:80%}}
-@media(max-width:640px){.pn-tik .pn-stage{padding:24px 14px 18px;border-radius:24px}.pn-tik .pn-stage .pn-phones,.pn-tik .pn-stage .pn-phones.n2,.pn-tik .pn-stage .pn-phones.n4{display:grid;grid-template-columns:repeat(2,1fr);max-width:none;gap:18px 12px}.pn-tik .pn-stage .pn-phones figure{transform:none!important;min-width:0}.pn-tik .pn-stage .pn-phones:not(.n2):not(.n4) figure:nth-child(3){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}.pn-tik .pn-stage .pn-phones figcaption{margin-top:10px;font-size:12px}}
+@media(max-width:640px){:is(.pn-tik,.pn-iwon) .pn-stage{padding:24px 14px 18px;border-radius:24px}:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones,:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones.n2,:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones.n4{display:grid;grid-template-columns:repeat(2,1fr);max-width:none;gap:18px 12px}:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones figure{transform:none!important;min-width:0}:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones:not(.n2):not(.n4) figure:nth-child(3){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}:is(.pn-tik,.pn-iwon) .pn-stage .pn-phones figcaption{margin-top:10px;font-size:12px}}
 .tik-ch1{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
 .tik-ch1 h2{font-size:clamp(2.4rem,5vw,4.4rem);letter-spacing:-.04em;line-height:1;font-weight:500;margin:clamp(20px,3vw,36px) 0 0}
 .tik-ch1 p{margin:16px 0 0;font-size:17px;line-height:1.5;max-width:34ch;color:var(--muted)}
@@ -5191,3 +5191,61 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .tik-flow .tf-res{gap:clamp(16px,3vw,40px)}
 .tik-flow .tf-src{margin:28px 0 0;text-align:center;font-size:12.5px;color:#7c7c82}
 @media(max-width:900px){.tik-flow .tf-row{flex-direction:column;gap:0}.tik-flow .tf-ph{width:min(58%,240px)}.tik-flow .tf-note{flex:none;width:100%;max-width:420px;margin:0}.tik-flow .tf-arr{flex:none;width:2px;height:32px;margin:12px 0;background:repeating-linear-gradient(180deg,#55556a 0 6px,transparent 6px 11px)}.tik-flow .tf-arr::after{right:auto;top:auto;left:-4px;bottom:-2px;border:5px solid transparent;border-top:7px solid #55556a;border-bottom:0}.tik-flow .tf-split{justify-content:center;padding:0;height:32px;margin:12px 0}.tik-flow .tf-res{flex-direction:row;align-items:flex-start;gap:10px}.tik-flow .tf-res .tf-ph{width:32%}.tik-flow .tf-res .tf-ph figcaption{font-size:11.5px}}
+
+/* iWon v3 — chips, cascade on cream, handoff boards */
+.pn-iwon .tik-chips li{background:rgba(20,20,40,.06);border-color:rgba(20,20,40,.14)}
+.pn-iwon .tik-ch1-img img{box-shadow:0 40px 80px -50px rgba(40,30,90,.55)}
+.pn-cream .tik-fan img{box-shadow:0 40px 50px -34px rgba(30,30,50,.45),0 0 0 1px rgba(0,0,0,.05)}
+.iw-board figure{margin:0}
+.iw-board img{display:block;width:100%;height:auto;border-radius:14px;background:#fff;box-shadow:0 30px 50px -36px rgba(20,20,30,.4)}
+.iw-board figcaption{margin-top:14px;text-align:center;font-size:13px;color:#3f3f44}
+.iw-board figcaption b{font-weight:500}
+.iw-board-2{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(16px,2.4vw,32px);align-items:start;margin-top:clamp(24px,3vw,40px)}
+@media(max-width:700px){.iw-board-2{grid-template-columns:1fr}}
+
+/* iWon v4 — own identity: product columns, light/dark duo, numbers */
+.iw-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,36px);max-width:980px;margin:clamp(48px,6vw,80px) auto 0}
+.iw-col-lab{display:block;text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.iw-col-win{height:clamp(420px,46vw,620px);overflow:hidden;border-radius:28px;background:radial-gradient(130% 90% at 50% 0%,#f5f5f6 0%,#e7e7e9 55%,#dedee1 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.iw-col-track{display:flex;flex-direction:column;align-items:center;gap:22px;padding:22px 0;animation:iwUp 46s linear infinite}
+.iw-col:nth-child(2) .iw-col-track{animation-name:iwDown;animation-duration:52s}
+.iw-col:nth-child(3) .iw-col-track{animation-duration:40s}
+.iw-col-track img{display:block;width:72%;height:auto;border-radius:13%/6%;box-shadow:0 30px 40px -26px rgba(20,20,30,.35),0 0 0 1px rgba(0,0,0,.04)}
+@keyframes iwUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes iwDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.iw-cols:hover .iw-col-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.iw-col-track{animation:none}}
+@media(max-width:640px){.iw-cols{gap:8px}.iw-col-win{height:380px;border-radius:18px}.iw-col-track{gap:12px;padding:12px 0}.iw-col-track img{width:84%}.iw-col-lab{font-size:11px;margin-bottom:10px}}
+.iw-duo{background:radial-gradient(130% 90% at 50% 0%,#f5f5f6 0%,#e7e7e9 55%,#dedee1 100%);border-radius:clamp(24px,3vw,40px);padding:clamp(28px,4vw,56px) clamp(20px,3vw,40px) clamp(20px,2.4vw,32px)}
+.iw-duo-in{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:440/560}
+.iw-duo-in img{position:absolute;width:56%;height:auto;border-radius:13%/6%;box-shadow:0 40px 60px -34px rgba(20,20,30,.5),0 0 0 1px rgba(0,0,0,.05)}
+.iw-duo-in img:first-child{left:0;top:0;transform:rotate(-4deg)}
+.iw-duo-in img:last-child{right:0;bottom:0;transform:rotate(4deg)}
+.pn-iwon .tik-ch1-img.iw-duo img{box-shadow:0 40px 60px -34px rgba(20,20,30,.5),0 0 0 1px rgba(0,0,0,.05)}
+.iw-duo figcaption{text-align:center;font-size:13px;color:#3f3f44;margin-top:18px}
+.iw-nums{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);margin-top:clamp(24px,3vw,40px)}
+.iw-nums div{min-width:110px}
+.iw-nums b{display:block;font-size:clamp(2rem,3.4vw,2.8rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.iw-nums span{display:block;margin-top:8px;font-size:14px;line-height:1.35;opacity:.82;max-width:16ch}
+@media(max-width:640px){.iw-nums{flex-wrap:nowrap;gap:14px}.iw-nums div{min-width:0;flex:1}.iw-nums b{font-size:1.9rem}.iw-nums span{font-size:12.5px}}
+/* Section numbers "Decision N / Rule N" hidden; heading and text share the last baseline */
+.pn-eye[data-en^="Decision "],.pn-eye[data-en^="Rule "]{display:none}
+@media(min-width:901px){.pn-split{align-items:last baseline}}
+/* A tall right column (text + a list or map): the heading starts with the text instead of hanging at the bottom */
+@media(min-width:901px){.pn-split:has(>div>:not(p):not(.pn-facts)){align-items:first baseline}}
+/* Decisions and rules: heading across the top, text below in two columns */
+@media(min-width:901px){
+.pn-split:has(>.pn-h){grid-template-columns:1fr;gap:clamp(22px,2.6vw,34px);align-items:start}
+.pn-split:has(>.pn-h)>.pn-h{max-width:24ch}
+.pn-split:has(>.pn-h)>p{max-width:62ch}
+.pn-split:has(>.pn-h)>div{columns:2;column-gap:clamp(32px,5vw,72px)}
+.pn-split:has(>.pn-h)>div>p{max-width:none;break-inside:avoid}
+.pn-split:has(>.pn-h)>div>:not(p){column-span:all;margin-top:24px}
+.pn-split:has(>.pn-h)>div:has(>p:only-child){columns:1}
+.pn-split:has(>.pn-h)>div:has(>p:only-child)>p{max-width:62ch}
+}
+@media(min-width:901px){
+.pn-split:has(>.pn-h)>div:has(>:not(p)){columns:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);align-items:start}
+.pn-split:has(>.pn-h)>div:has(>:not(p))>p{margin:0}
+.pn-split:has(>.pn-h)>div:has(>:not(p))>:not(p){grid-column:1/-1}
+}
