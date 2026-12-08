@@ -1749,8 +1749,7 @@
     tip.textContent = tipText();
     info.innerHTML = INFO_SVG;
     info.appendChild(tip);
-    group.appendChild(info);
-    foot.appendChild(group);
+    /* per-card language switch and info tip are not shown: the card follows the site language */
 
     var shown = origLang;
     function show(l) {
