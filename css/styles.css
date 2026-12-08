@@ -5372,3 +5372,6 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .cm-a i::after{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border-top:1.5px solid #ffd200;border-right:1.5px solid #ffd200;transform:translateY(-50%) rotate(45deg)}
 .cm-foot{font-size:14px;opacity:.7;margin:18px 0 0}
 @media(max-width:820px){.cm-row{grid-template-columns:1fr}.cm-a{width:auto;flex-direction:row}.cm-a i{width:1.5px;height:26px}.cm-a i::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}.cm-row2{grid-template-columns:1fr}}
+/* dark screenshots on dark panels: hairline so the frame edge stays readable */
+.pn-dark .pn-shot{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 60px -36px rgba(0,0,0,.45)}
+
