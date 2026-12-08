@@ -5448,3 +5448,12 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .cg-map2 p,.cg-map2 .cm-a span,.cg-map2 .cm-feed span{color:inherit}
 .cg-map2.iw-ms .cm-role{background:#9b87ff;color:#fff}
 .cg-map2.iw-ms .cm-s .cm-role{background:rgba(255,255,255,.14);color:inherit}
+/* duration: the dot is drawn by CSS so it can drop when the duration moves to its own line */
+.rdur:not(.rdur-co)::before{content:"· "}
+/* case cover on phones: the facts follow the cover image */
+@media(max-width:640px){
+.pn-cover .pn-in{display:flex;flex-direction:column}
+.pn-cover .pn-meta{order:10;margin:28px 0 0;padding:20px 0 0;border-bottom:0;border-top:1px solid var(--line);gap:18px 24px}
+.pn-cover .pn-meta .rdur{display:block;margin:2px 0 0}
+.pn-cover .pn-meta .rdur::before{content:none}
+}

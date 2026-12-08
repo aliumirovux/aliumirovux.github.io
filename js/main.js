@@ -250,7 +250,7 @@
       if (old) old.remove();
       var span = document.createElement("span");
       span.className = "rdur";
-      span.textContent = "· " + fmtDur(months, U);
+      span.textContent = fmtDur(months, U);
       el.appendChild(span);
       /* a project inside a longer job: also show the whole time at that company */
       var old2 = el.querySelector(".rdur-co");
