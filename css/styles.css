@@ -4863,3 +4863,6 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
   .bento .proj .res{row-gap:16px}
   .bento .proj .res .proj-cta{flex-basis:100%;margin-left:0;justify-content:center}
 }
+
+/* a card whose result row holds only the case button: no divider line above it */
+.proj .res:not(:has(.n)){border-top:0;padding-top:0}
