@@ -5253,3 +5253,4 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .pn-eye{display:none}
 .pn-eye[data-en*="as of"]{display:block}
 .pn-in:not(:has(h1,h2,h3,.pn-quote)) .pn-eye{display:block}
+.xcs.q-all{display:flex;width:max-content;margin:18px auto 0}
