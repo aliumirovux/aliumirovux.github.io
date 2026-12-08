@@ -5403,3 +5403,5 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .dg-i,.dg-col .dg-i:last-child{flex:1;padding:22px 22px 24px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.05)}
 .dg-g{flex:0}
 @media(min-width:821px){.dg{grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:12px 16px}.dg-col{display:contents}}
+/* no label above a heading anywhere; a label stays only where it is the block's only title */
+.pn-in:has(h1,h2,h3,.pn-quote) .pn-eye{display:none!important}
