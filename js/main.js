@@ -1990,3 +1990,36 @@
     });
   });
 })();
+
+
+/* ---- How I work with AI: layers (tabs + lifted card) ---- */
+(function() {
+  var root = document.querySelector(".proc.ly");
+  if (!root) return;
+  var tabs = [].slice.call(root.querySelectorAll(".ly-tab")),
+    cards = [].slice.call(root.querySelectorAll(".ly-card")),
+    panels = [].slice.call(root.querySelectorAll(".ly-who"));
+  function pick(i, focus) {
+    tabs.forEach(function(t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; });
+    panels.forEach(function(p, k) { p.hidden = k !== i; });
+    cards.forEach(function(c, k) {
+      /* the chosen layer rises above the whole stack, so it is never covered */
+      c.style.transform = "translateZ(" + (k === i ? cards.length * 56 + 24 : k * 56) + "px)";
+      c.classList.toggle("dim", k !== i);
+      c.classList.toggle("on", k === i);
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function(t, i) {
+    t.addEventListener("click", function() { pick(i); });
+    t.addEventListener("keydown", function(e) {
+      var n = null;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") n = 0;
+      if (e.key === "End") n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); pick(n, true); }
+    });
+  });
+  pick(tabs.length - 1);
+})();
