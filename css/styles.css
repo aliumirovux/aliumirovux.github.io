@@ -231,7 +231,7 @@ img {
 }
 
 .wrap {
-  max-width: 1020px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 28px;
   position: relative
@@ -254,7 +254,7 @@ section {
 }
 
 .nav-inner {
-  max-width: 1020px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 15px 28px;
   display: flex;
@@ -4852,3 +4852,14 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .cv-list{display:grid;gap:14px}
 #cv .case-metabar a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 #cv .xearl .xer p{margin-top:4px}
+
+/* Work: two projects side by side from 900px */
+@media(min-width:900px){
+  .bento{grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  .bento .proj{display:flex;flex-direction:column}
+  .bento .proj .core{display:flex;flex-direction:column;flex:1}
+  .bento .proj .res{margin-top:auto}
+  .bento .proj .desc{font-size:15.5px}
+  .bento .proj .res{row-gap:16px}
+  .bento .proj .res .proj-cta{flex-basis:100%;margin-left:0;justify-content:center}
+}
