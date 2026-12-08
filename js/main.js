@@ -393,6 +393,7 @@
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function(entries) {
         if (spyLocked) return;
+        if ((window.scrollY || window.pageYOffset || 0) < 8) { setActive(items[0]); return; } /* at the very top it is always the first item */
         entries.forEach(function(e) {
           if (!e.isIntersecting) return;
           if (map[e.target.id]) setActive(map[e.target.id]);
