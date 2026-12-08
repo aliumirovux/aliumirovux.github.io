@@ -5418,7 +5418,7 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .fl-map .fl-n img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:18px}
 .fl-map .fl-n b,.fl-map .fl-n span{padding:0 8px}
 .pn-iwon .cg-map2 .cm-a i,.pn-iwon .cg-map2 .cm-feed i{background:#9b87ff}
-.pn-iwon .cg-map2 .cm-a i::after{border-color:#9b87ff}
+.pn-iwon .cg-map2 .cm-a i::after,.pn-iwon .cg-map2 .cm-feed i::after{border-color:#9b87ff}
 /* decision with a full-width screenshot */
 .pn-dec.dec-w{grid-template-columns:1fr;gap:clamp(24px,3.5vw,40px);align-items:start}
 .pn-dec.dec-w>div:first-child{max-width:860px}
@@ -5430,3 +5430,12 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 @media(max-width:560px){.case-top{padding:13px 20px 12px}}
 /* flow board on mobile: two result phones side by side, the note below them — nothing spills past the stage */
 @media(max-width:900px){.tik-flow .tf-res{flex-wrap:wrap;justify-content:center;gap:16px 12px}.tik-flow .tf-res .tf-ph{width:calc(50% - 6px);max-width:200px}.tik-flow .tf-res .tf-note{order:3;width:100%;max-width:none}.tik-flow{overflow:hidden}}
+/* iWon: one account, three products */
+.cg-map2 .cm-n p{margin:0;font-size:14.5px;line-height:1.5;opacity:.78}
+.cm-a.cm-line i::after{display:none}
+.iw-map .cm-role{background:#9b87ff;color:#fff}
+.iw-map .cm-hi{border-color:#9b87ff;background:rgba(155,135,255,.1)}
+.iw-map .cm-s .cm-role{background:rgba(255,255,255,.14);color:inherit}
+.cg-map2 .cm-row2.iw-map-core{grid-template-columns:1fr;max-width:440px}
+.pn-dark .rc-i{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.pn-dark .rc-i p{color:inherit;opacity:.78}
