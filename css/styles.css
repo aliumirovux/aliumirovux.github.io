@@ -4896,3 +4896,39 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 }
 /* same label style for the other cases' meta and every Outcome */
 .case-metabar .mi .k,.case-outcome .k{text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--faint)}
+
+/* How I work with AI — layers (variant C, Dec 2026) */
+.ly-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px;align-items:center;margin-top:40px}
+.ly-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ly-tab{text-align:left;border:0;background:none;font:inherit;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--line);min-height:48px;cursor:pointer;transition:color .2s var(--ease)}
+.ly-tab b{display:block;font-size:16px;font-weight:600;color:inherit;letter-spacing:-.01em}
+.ly-tab small{display:block;font-size:13.5px;color:var(--faint);margin-top:2px}
+.ly-tab:hover{color:var(--ink)}
+.ly-tab[aria-selected=true]{color:var(--ink)}
+.ly-tab[aria-selected=true] b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:2px}
+.ly-tab:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.ly-who{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ly-who[hidden]{display:none}
+.ly-who p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.ly-who p>span:first-child{display:block;font-size:13px;color:var(--faint);margin-bottom:2px}
+.ly-who p.me{color:var(--ink)}
+.ly-who p.me>span:first-child{color:var(--accent)}
+.ly-scene{height:520px;perspective:1600px;position:relative}
+.ly-stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-32deg) translate(-4%,16%)}
+.ly-card{position:absolute;left:14%;top:14%;width:68%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 30px 60px -30px rgba(0,0,0,.55);transition:transform .45s var(--ease),opacity .3s var(--ease)}
+.ly-card img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ly-card.dim{opacity:.55}
+.ly-card .ly-reg{height:100%;overflow:hidden}
+.ly-card .nb-reg{margin:0;border:0;border-radius:0;height:100%;overflow:hidden}
+.ly-card .nb-reg table{min-width:0;font-size:11px}
+.ly-card .nb-reg th,.ly-card .nb-reg td{padding:7px 10px}
+@media(max-width:900px){
+  .ly-grid{grid-template-columns:1fr;gap:24px}
+  .ly-scene{height:auto;perspective:none}
+  .ly-stack{position:static;transform:none}
+  .ly-card{position:relative;left:auto;top:auto;width:100%;transform:none!important;display:none;opacity:1}
+  .ly-card.on{display:block}
+  .ly-card .nb-reg table{font-size:12px}
+}
+@media(max-width:520px){.ly-who{grid-template-columns:1fr;gap:10px}.ly-card .nb-reg th:nth-child(2),.ly-card .nb-reg td:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){.ly-card{transition:none}}
