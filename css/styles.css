@@ -4932,3 +4932,17 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 }
 @media(max-width:520px){.ly-who{grid-template-columns:1fr;gap:10px}.ly-card .nb-reg th:nth-child(2),.ly-card .nb-reg td:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.ly-card{transition:none}}
+
+/* CARGOSYS case · work map */
+.cg-map{margin:22px 0 8px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface-2)}
+.cg-flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch}
+.sf-node .cg-who{font-size:11.5px;color:var(--faint);font-weight:500}
+.cg-me{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.cg-arr{position:relative}
+.cg-arr::before{content:"";position:absolute;left:4px;right:5px;top:50%;height:1px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.cg-arr::after{content:"";position:absolute;right:5px;top:50%;width:6px;height:6px;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-right:1px solid color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-50%) rotate(45deg)}
+.cg-feed{position:relative;display:flex;justify-content:center;align-items:center;height:44px}
+.cg-feed::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.cg-feed span{position:relative;background:var(--surface-2);padding:2px 8px;font-size:12px;color:var(--muted)}
+.cg-libs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:68%;margin:0 auto}
+@media(max-width:700px){.cg-map{padding:16px}.cg-flow{grid-template-columns:1fr}.cg-arr{height:24px}.cg-arr::before{left:50%;right:auto;top:4px;bottom:5px;width:1px;height:auto}.cg-arr::after{left:50%;right:auto;top:auto;bottom:5px;transform:translateX(-50%) rotate(135deg)}.cg-libs{max-width:none;grid-template-columns:1fr}}
