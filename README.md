@@ -1,6 +1,6 @@
 # Ali Umirov — Portfolio
 
-Personal portfolio of **Ali Umirov**, Product Designer (Fintech & E-commerce).
+Personal portfolio of **Ali Umirov**, Product Experience | Fintech | AI Enthusiast.
 
 🔗 **Live:** https://aliumirov.uz
 
