@@ -5468,3 +5468,62 @@ button.own-card{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%
 .lbx-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .lbx-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:640px){.lbx{padding:8px}.lbx img{border-radius:8px}}
+
+/* ===== Dec 28 2026: lighter first load, CV as a PDF ===== */
+/* a closed case is not rendered, so its lazy images are not downloaded until it is opened */
+.case-modal:not(.open){content-visibility:hidden}
+.case-modal{transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s var(--ease),content-visibility .4s allow-discrete}
+
+.cv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.cv-pdf{flex:none;min-height:48px;padding:0 22px;white-space:nowrap}
+.cv-pdf svg{width:20px;height:20px;fill:currentColor;flex:none}
+.cv-pdf:hover{opacity:.88}
+.cv-pdf:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cv-tools{font-size:15px;line-height:1.55;color:var(--muted)}
+.case-metabar .cv-paper{display:none}
+@media(max-width:720px){.cv-head{flex-direction:column;gap:0}.cv-pdf{margin:-8px 0 26px}}
+
+/* AI section on a phone: keep the question, drop "where on the page"; the table never pushes the column wider */
+@media(max-width:900px){.ly-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+  .ly-card .nb-reg th:nth-child(2),.ly-card .nb-reg td:nth-child(2){display:table-cell}
+  .ly-card .nb-reg th:nth-child(3),.ly-card .nb-reg td:nth-child(3){display:none}
+}
+
+/* paper: an open case or the CV is a fixed overlay on screen; printed, it is a normal page of any length */
+@page{size:A4;margin:12mm 15mm}
+@media print{
+  [data-theme="dark"]{--bg:#fff;--surface:#fff;--surface-2:#f6f6f7;--ink:#101114;--muted:#3f4148;--faint:#55575e;--line:#d6d7da;--line-2:#e8e8ea;--accent:#0f62fe}
+  body:has(.case-modal.open){position:static!important;width:auto!important;overflow:visible!important}
+  body:has(.case-modal.open)>:not(.case-modal.open){display:none!important}
+  .case-modal.open{position:static;overflow:visible;opacity:1;transform:none}
+  .case-modal:not(.open),.case-top,.to-top{display:none}
+  #cv .cv-pdf,#cv .xlinks,#cv .co-logo,#cv .rtotal,#cv .rdur,#cv .xearl-n{display:none}
+  #cv .case-metabar .cv-paper{display:block}
+  #cv .case-body{max-width:none;padding:0}
+  #cv .case-h1{font-size:23pt;margin:0 0 5pt}
+  #cv .case-tagline{font-size:12pt;line-height:1.45;max-width:none;margin:0 0 12pt}
+  #cv .case-metabar{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;padding:8pt 0;gap:3pt 30pt;margin:0}
+  #cv .case-metabar .mi .k{display:none}
+  #cv .case-metabar .mi .v{font-size:11pt;font-weight:500}
+  #cv .cv-h{font-size:14pt;margin:13pt 0 1pt;break-after:avoid}
+  #cv .cv-list{display:block}
+  #cv .xcard,#cv .xearl{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9pt 0}
+  #cv .xhd,#cv .xrail,#cv .xearl summary{break-inside:avoid;break-after:avoid}
+  #cv .xscope,#cv .xmeta{break-inside:avoid}
+  #cv .xout li,#cv .xer{break-inside:avoid}
+  #cv .xco{font-size:13pt}
+  #cv .xsub,#cv .xrl-d{font-size:10.5pt}
+  #cv .xtag{font-size:9.5pt}
+  #cv .xrail{display:block;margin:6pt 0 0;padding:0;border:0}
+  #cv .xrl{margin-bottom:2pt}
+  #cv .xrl::before{display:none}
+  #cv .xrl-t{font-size:11.5pt}
+  #cv .xbody{margin:6pt 0 0}
+  #cv .xscope,#cv .xout li,#cv .xer,#cv .xer p,#cv .cv-tools{font-size:11pt;line-height:1.42;max-width:none}
+  #cv .xmeta{font-size:10.5pt;margin-top:4pt;gap:1pt 18pt}
+  #cv .xout{display:block;margin-top:6pt}
+  #cv .xout li{padding-left:12pt;margin-bottom:3pt}
+  #cv .xearl summary{min-height:0;font-size:13pt}
+  #cv .xer{border:0;padding:5pt 0 0}
+}
