@@ -44,6 +44,7 @@ and a dark theme.
 ├── 404.html                # custom not-found page (served by GitHub Pages)
 ├── robots.txt / sitemap.xml # crawler hints for search engines
 ├── assets/
+│   ├── cv/                 # CV as PDF (en / ru / uz), printed from #cv
 │   ├── fonts/              # Geist font (400/500/600/700)
 │   └── img/
 │       ├── ali.webp        # profile photo
@@ -79,7 +80,6 @@ automatically publishes to https://aliumirov.uz via GitHub Pages.
 
 - LinkedIn — https://www.linkedin.com/in/aliumirov/
 - Telegram — https://t.me/aliumirov
-- Dribbble — https://dribbble.com/aliumirov
 - Email — aliumirov.me@gmail.com
 
 ## License
