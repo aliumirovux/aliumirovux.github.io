@@ -137,6 +137,18 @@
     });
   });
 
+  /* ---- CV: the PDF follows the site language ---- */
+  function cvPdf() {
+    var a = document.querySelector(".cv-pdf"), l = docEl.lang || "en";
+    if (!a) return;
+    a.setAttribute("href", "assets/cv/cv-" + l + ".pdf");
+    a.setAttribute("download", "Ali-Umirov-CV" + (l === "en" ? "" : "-" + l.toUpperCase()) + ".pdf");
+  }
+  cvPdf();
+  langBtns.forEach(function(b) {
+    b.addEventListener("click", cvPdf);
+  });
+
   /* ---- lang switcher: sliding selection chip ---- */
   var seg = document.getElementById("lang"),
     segInd = null,
@@ -1687,10 +1699,11 @@
     if ((el = t.closest('[data-case]'))) {
       track('case-open', { case: (el.getAttribute('data-case') || '').replace(/^case-/, '') }); return;
     }
+    if ((el = t.closest('.cv-pdf'))) { track('cv-download', { lang: document.documentElement.lang || 'en' }); return; }
     if ((el = t.closest('.cta-row a[href^="mailto:"]'))) { track('contact-email'); return; }
     if ((el = t.closest('a.soc'))) {
       var h = el.getAttribute('href') || '';
-      track('social-click', { network: /linkedin/.test(h) ? 'linkedin' : /t\.me/.test(h) ? 'telegram' : /dribbble/.test(h) ? 'dribbble' : 'other' });
+      track('social-click', { network: /linkedin/.test(h) ? 'linkedin' : /t\.me/.test(h) ? 'telegram' : 'other' });
       return;
     }
     if ((el = t.closest('#pillnav .pill-item, #overlay a'))) {
